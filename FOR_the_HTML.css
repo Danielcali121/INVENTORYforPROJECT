@@ -1,0 +1,340 @@
+/* Reset and setup */
+html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Upper container (75% of viewport height) */
+.upper_body {
+    height: 75vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative; /* for overlaying inventory elements */
+}
+
+/* Lower container (25% of viewport height) */
+.lower_body {
+    height: 25vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative; /* for overlaying inventory elements */
+    /* remove the background URL now that we use <img> */
+}
+
+/* Upper image fills container */
+.upper_inventory_IMG {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* fills container, may crop slightly */
+    object-position: center; /* centers image inside container */
+    display: block;
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+.lower_inventory_IMG {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* ensures the whole image fits */
+    object-position: center;
+    display: block;
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+.weapon_slot {
+position: absolute;   /* position relative to .lower_body */
+    top: 20%;             /* distance from top of container */
+    left: 30%;            /* distance from left of container */
+    width: 50px;          /* size of overlay image */
+    height: 50px;
+    cursor: pointer;      /* makes it clear it’s interactable */
+    z-index: 10;
+}
+
+.mag_slot {
+    position: absolute;   /* position relative to .lower_body */
+    top: 20%;             /* distance from top of container */
+    left: 30%;            /* distance from left of container */
+    width: 50px;          /* size of overlay image */
+    height: 50px;
+    cursor: pointer;      /* makes it clear it’s interactable */
+    z-index: 10;
+}
+
+.slot_text {
+    position: absolute;
+    bottom: -20px;    /* moves text below the image */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: white;
+    text-shadow: 0 0 3px black;
+    pointer-events: none; /* text doesn’t block clicks */
+}
+
+
+.slot_row1 {}
+.slot_row2 {}
+.slot_row3 {}
+.slot_row4 {}
+.slot_row5 {}
+.slot_row6 {}
+
+
+/* BELOW ARE THE STRUCTURES FOR THE LOWER MENU/*
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* STATIC BACKGROUND */
+.lower_menu_background {
+    height: 25vh;
+    width: 100%;
+    background-image: url("LOWER_inventory8.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+/* LAYER FOR INTERACTIVE ELEMENTS */
+.lower_menu_content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vh;
+}
+
+/* LEFT / RIGHT COLUMN */
+.menu_column {
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    padding-left: 20px;
+    padding-right: 20px;
+
+}
+
+/* ONE ROW OF 3 BUTTONS */
+.menu_row {
+    display: flex;
+    gap: 2vh;
+}
+
+/* BUTTON CONTAINER */
+.menu_button {
+    position: relative;
+    width: 12vh;
+    height: 6vh;
+    cursor: pointer;
+}
+
+/* BUTTON IMAGE */
+.menu_button_bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+}
+
+/* TEXT OVER IMAGE */
+.menu_button_text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 2vh;
+    font-family: Arial, sans-serif;
+    pointer-events: none;
+}
+
+/* CENTER ICON */
+.menu_center_icon img {
+    height: 20vh;
+    width: auto;
+}
+
+/* HOVER / CLICK EFFECTS */
+.menu_button:hover {
+    transform: scale(1.08);
+    transition: 0.15s;
+}
+
+.menu_button:active {
+    transform: scale(0.95);
+}
+
+
+
+
+
+.upper_menu {
+    width: 100%;
+    height: 75vh;
+
+
+    background-image: url("SWIRLY_THINGY2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    font-family: Arial, sans-serif;
+}
+
+/* Top-left Inventory button */
+.inventory_button {
+    position: absolute;
+    top: 2vh;
+    left: 2vh;
+}
+
+.mirror_section {
+    position: absolute;   /* keep mirror in place */
+    top: 2vh;             /* your current top */
+    left: 12vw;           /* your current left */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mirror img {
+    width: 10vw;
+    height: 15vw;
+    cursor: pointer;
+}
+
+.level_button {
+    margin-top: 0.5vh;       /* optional spacing below mirror */
+    opacity: 0;              /* invisible by default */
+    pointer-events: none;    /* doesn’t block mouse */
+    transition: opacity 0.2s;
+}
+
+/* Hover effect */
+.mirror_section:hover .level_button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+
+/* Gun rack section (top-right, 15% from right) */
+.gun_rack_section {
+    position: absolute;
+    top: 2vh;
+    right: 15%;
+}
+
+.gun_hooks {
+    display: flex;
+    flex-direction: column; /* stack hooks vertically */
+    gap: 1vh;
+    margin-top: 1vh;
+}
+
+.gun_hook {
+    position: relative;
+}
+
+/* Hook sprite (resize this) */
+.gun_hook img:first-child {
+    width: 250px;
+    height: 45px;
+}
+
+.gun_hook img.gun_icon {
+    position: absolute;
+    top: 50%;          /* center vertically */
+    left: 50%;         /* center horizontally */
+    transform: translate(-50%, -50%); /* truly centers the icon inside the hook */
+    width: 20px;       /* desired size */
+    height: 20px;      /* desired size */
+    cursor: pointer;
+}
+
+/* Melee weapon rack (bottom-right) */
+.melee_section {
+    position: absolute;
+    bottom: 2vh;
+    right: 2vh;
+}
+
+.melee_rack {
+    position: relative;
+    margin-top: 1vh;
+}
+
+.melee_rack img.melee_icon {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    cursor: pointer;
+}
+
+/* Table with money (bottom-left) */
+.table_section {
+    position: absolute;
+    bottom: 2vh;
+    left: 2vh;
+}
+
+.table_button {
+    width: 12vw;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.moneybags {
+    display: none;
+    position: absolute;
+    top: -5vh;
+    left: 0;
+    flex-wrap: wrap;
+    gap: 0.5vh;
+}
+
+.level_button {
+    opacity: 0;               /* invisible */
+    pointer-events: none;     /* doesn’t block the mouse */
+    transition: opacity 0.2s;
+
+
+
+
+
+
+
+
+
+
+
+
+
